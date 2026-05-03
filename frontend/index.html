@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-Match Campus Recovery</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="glass-panel">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-icon">
+                <path d="M19 8H5V20C5 21.1046 5.89543 22 7 22H17C18.1046 22 19 21.1046 19 20V8Z" fill="#3B82F6"/>
+                <path d="M16 8V6C16 3.79086 14.2091 2 12 2C9.79086 2 8 3.79086 8 6V8" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>
+                <h1>Smart-Match</h1>
+                <p>Campus Recovery & Verification System</p>
+            </div>
+        </div>
+        <nav>
+            <button id="btn-dashboard" class="active">Live Dashboard</button>
+            <button id="btn-my-items">My Items</button>
+            <button id="btn-report">Report Item</button>
+        </nav>
+    </header>
+
+    <main id="dashboard-view" class="view active">
+        <!-- 3 Metrics Top Row -->
+        <section class="metrics-row">
+            <div class="metric-card glass-panel flex-metric">
+                <div class="metric-info">
+                    <h3>Total Active Items</h3>
+                    <p id="metric-total" class="big-num">0 <span class="arrow-up">↑</span></p>
+                </div>
+                <div class="metric-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" stroke="var(--primary)" stroke-width="2" fill="none"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-5 5"/></svg>
+                </div>
+            </div>
+            
+            <div class="metric-card glass-panel flex-metric matches">
+                <div class="metric-info">
+                    <h3>Potential Matches</h3>
+                    <p id="metric-matches" class="big-num">0</p>
+                </div>
+                <div class="mini-icons">
+                    <span>🔑</span><span>📱</span><span>🎒</span>
+                </div>
+            </div>
+            
+            <div class="metric-card glass-panel flex-metric coverage">
+                <div class="metric-info">
+                    <h3>Campus Coverage Map</h3>
+                    <p class="big-num">3</p>
+                </div>
+                <div class="metric-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" stroke="var(--primary)" stroke-width="2" fill="none"><circle cx="12" cy="10" r="3"/><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 Column Layout -->
+        <section class="dashboard-layout">
+            
+            <!-- Left: Filters -->
+            <aside class="sidebar-filters glass-panel" style="display: flex; flex-direction: column; gap: 2rem;">
+                <div>
+                    <h3>Filters</h3>
+                    <div class="filter-group form-group">
+                        <label>Status</label>
+                        <div class="select-wrapper">
+                            <select id="filter-status">
+                                <option value="All">All</option>
+                                <option value="Lost">Lost</option>
+                                <option value="Found">Found</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-group form-group" style="margin-top: 1.5rem;">
+                        <label>Category</label>
+                        <div class="select-wrapper">
+                            <select id="filter-category">
+                                <option value="All">All Categories</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="apply-filters" class="submit-btn primary-glow" style="margin-top: 1.5rem;">Apply Filters</button>
+                </div>
+
+                <div class="leaderboard-section">
+                    <h3 style="color: #fbbf24; display: flex; align-items: center; gap: 0.5rem;">🏆 Top Samaritans</h3>
+                    <ul id="karma-leaderboard" class="leaderboard-list">
+                        <li style="color:var(--text-muted); font-size: 0.9rem;">Loading Karma...</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Middle: Map -->
+            <div class="center-map glass-panel">
+                <h3 style="margin-bottom: 1rem; font-weight: 500;">Campus Coverage Map</h3>
+                <div class="map-container">
+                    <img src="map.png" alt="Campus Map" />
+                </div>
+            </div>
+
+            <!-- Right: Live Feed -->
+            <div class="content-feed">
+                <div class="feed-header">
+                    <h2>Live Feed</h2>
+                    <span class="status-online"><span class="dot"></span> Server Status: ONLINE</span>
+                </div>
+                
+                <div class="items-list" id="items-container">
+                    <p class="loading">Loading items from database...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="my-items-view" class="view">
+        <section class="form-container glass-panel" style="max-width: 500px; margin-bottom: 2rem; margin-inline: auto;">
+            <h2>My Dashboard</h2>
+            <p style="text-align:center; color:var(--text-muted); margin-bottom: 1rem;">Enter your exact name to see your reported items and matches.</p>
+            <div class="form-group full-width">
+                <input type="text" id="my-roll-no" placeholder="e.g. Alice Johnson">
+                <button id="btn-fetch-my-items" class="submit-btn primary-glow" style="margin-top: 1rem;">View My Items</button>
+            </div>
+        </section>
+        <div id="my-items-container" class="items-list" style="max-width: 500px; margin: 0 auto;"></div>
+    </main>
+
+    <main id="report-view" class="view">
+        <section class="form-container glass-panel">
+            <h2>Report Lost/Found Item</h2>
+            <form id="report-form" enctype="multipart/form-data">
+                
+                <div class="form-group">
+                    <label for="status">Item Status</label>
+                    <select id="status" name="status" required>
+                        <option value="Lost">I Lost Something</option>
+                        <option value="Found">I Found Something</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Item Title</label>
+                    <input type="text" id="title" name="title" placeholder="e.g. Blue Nike Backpack" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cat_id">Category</label>
+                    <select id="cat_id" name="cat_id" required>
+                        <option value="">Select a Category...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="loc_id">Location (Lost/Found)</label>
+                    <select id="loc_id" name="loc_id" required>
+                        <option value="">Select a Location...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date_reported">Date</label>
+                    <input type="date" id="date_reported" name="date_reported" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Upload Photo (Optional)</label>
+                    <input type="file" id="image" name="image" accept="image/*">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Additional Details</label>
+                    <textarea id="description" name="description" rows="3" placeholder="Brand, color, specific marks..."></textarea>
+                </div>
+
+                <div class="form-group full-width bounty-box">
+                    <label for="bounty" style="color: #fbbf24;">Attach a Bounty Reward (Optional)</label>
+                    <input type="text" id="bounty" name="bounty" placeholder="e.g. $20 Cash or Free Coffee" style="border-color: rgba(251, 191, 36, 0.5);">
+                    <small style="color:var(--text-muted); font-size:0.75rem;">Only applicable for 'Lost' items to incentivize searching.</small>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="reporter_name">Your Name</label>
+                    <input type="text" id="reporter_name" name="reporter_name" placeholder="e.g. John Doe" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reporter_roll">Roll Number</label>
+                    <input type="text" id="reporter_roll" name="reporter_roll" placeholder="e.g. CS2024001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reporter_email">University Email</label>
+                    <input type="email" id="reporter_email" name="reporter_email" placeholder="john.doe@campus.edu" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reporter_phone">Contact Number</label>
+                    <input type="tel" id="reporter_phone" name="reporter_phone" placeholder="e.g. 555-0192" required>
+                </div>
+
+                <button type="submit" class="submit-btn primary-glow" id="submit-btn">Submit Report</button>
+                <p id="form-msg" class="msg"></p>
+            </form>
+        </section>
+    </main>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <h3 id="modal-title">Contact Information</h3>
+            <p><strong>Name:</strong> <span id="modal-name"></span></p>
+            <p><strong>Phone:</strong> <span id="modal-phone"></span></p>
+            <button id="close-modal" class="submit-btn primary-glow" style="margin-top: 1.5rem;">Close Details</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
